@@ -21,7 +21,7 @@ git clone https://github.com/shonphilip7/transit-app-api.git
 cd transit-app-api
 ```
 ### 2. Install Composer Dependencies via Docker
-Because this is a fresh clone, the project does not have a `vendor` folder or a `sail` script yet. If you do not have PHP or Composer installed on your local computer, run this temporary Docker command to pull down the correct PHP version and install your dependencies:
+Because this is a fresh clone, the project does not have a `vendor` folder or a `sail` script yet. Run this temporary Docker command to pull down the correct PHP version and install your dependencies:
 ```bash
 docker run --rm \
     -u "$(id -u):$(id -g)" \
