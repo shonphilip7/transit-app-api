@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Transit\GetRouteKmlCoordinatesAction;
 use App\Helpers\CommonHelper;
 use App\Helpers\KmlHelper;
+use App\Http\Resources\CoordinateResource;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
 class KmlController extends Controller
@@ -60,5 +63,12 @@ class KmlController extends Controller
         } catch (\Exception $e) {
             Log::error('Error message: Caught exception '.$e->getMessage());
         }
+    }
+
+    public function show(string $routeId, string $direction, GetRouteKmlCoordinatesAction $action): JsonResponse
+    {
+        $coordinates = $action->execute($routeId, $direction);
+
+        return response()->json(CoordinateResource::collection($coordinates));
     }
 }

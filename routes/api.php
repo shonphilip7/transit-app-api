@@ -23,7 +23,11 @@ Route::get('/trainview/{rr_route}/{stop_id}', [TrainViewController::class, 'show
 Route::get('/routes', [RouteController::class, 'index']);
 Route::get('/{route}/stops', [RouteStopsController::class, 'index'])
     ->where('route', '[A-Za-z0-9_-]+');
-Route::get('/kml/{route_id}/{direction}', [KmlController::class, 'index']);
+Route::get('/kml/{route_id}/{direction}', [KmlController::class, 'show'])
+    ->where([
+        'route_id' => '[A-Za-z0-9_-]+',
+        'direction' => '[01]',
+    ]);
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 /*
